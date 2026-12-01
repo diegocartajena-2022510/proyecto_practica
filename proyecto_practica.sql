@@ -1,5 +1,6 @@
 create database proyecto_practicas;
 use proyecto_practicas;
+
 create table usuario(
 	id_usuario int primary key auto_increment not null,
     nombre varchar(50),
@@ -9,19 +10,23 @@ create table usuario(
     rol varchar(20) not null default 'usuario',
     fecha_creacion date
 );
+
 create table proveedores(
 	id_proveedores int primary key auto_increment not null,
     nombre_proveedores varchar(50) not null,
     contacto_proveedores varchar(10) not null
 );
+
 create table categoria(
 	id_categoria int primary key auto_increment not null,
     nombre varchar(50) not null
 );
+
 create table marcas(
 	id_marca int primary key auto_increment not null,
     nombre varchar(50) not null
 );
+
 create table productos(
 	id_productos int primary key auto_increment not null,
     id_marca int,
@@ -44,6 +49,7 @@ create table reglas_margen(
     constraint id_categoria_fk foreign key (id_categoria) references categoria(id_categoria) on delete cascade,
     constraint id_marca_fk foreign key (id_marca) references marcas(id_marca) on delete cascade
 );
+
 create table if not exists tipo_cambio(
 	id_tipo_cambio int primary key not null,
     tasa decimal(10,4) not null,
@@ -57,8 +63,7 @@ delimiter $$
     begin
 		select * from proveedores;
 	end$$
-delimiter ;
-
+delimiter;
 -- agregar proveedores
 delimiter $$
 	create procedure sp_proveedores_create(
@@ -167,7 +172,6 @@ create procedure sp_marcas_delete(m_id_marca int)
 		delete from marcas where id_marca=m_id_marca;
 	end $$
 delimiter ;
-
 -- PROCEDIMIENTOS ALMACENADOS DE PRODUCTOS
 
 -- listar productos 
