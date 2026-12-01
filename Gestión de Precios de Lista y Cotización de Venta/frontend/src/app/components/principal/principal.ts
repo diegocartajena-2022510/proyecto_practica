@@ -89,13 +89,10 @@ export class Principal implements OnInit {
   onGestionProveedores() {
     this.router.navigate(['/proveedores']);
   }
-
   onProveedores() {
     this.router.navigate(['/proveedores']);
   }
-
   onConfigurarPrecios() {
     this.router.navigate(['/admin-entidad', 'reglas_margen']);
   }
-
 }
