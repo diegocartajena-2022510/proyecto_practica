@@ -1,4 +1,4 @@
-import { ChangeDetectorRef, Component, Inject, PLATFORM_ID } from '@angular/core';
+import { ChangeDetectorRef, Component, HostListener, Inject, PLATFORM_ID } from '@angular/core';
 import { CommonModule, isPlatformBrowser } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { AuthService } from '../../service/auth';
@@ -14,6 +14,11 @@ function parseValidNumber(value: unknown): number | null {
   if (normalized === '') return null;
   const num = Number(normalized);
   return Number.isFinite(num) ? num : null;
+}
+
+export interface entidadAdminItem {
+  key: string;
+  label: string;
 }
 
 @Component({
@@ -43,6 +48,17 @@ export class Catalogo {
 
   fechaActual: Date = new Date();
 
+  menuEntidadesAbierto = false;
+
+  entidadesAdmin=[
+    {key:'categoria', label:'Categorias'},
+    {key:'marcas', label:'marcas'},
+    {key:'productos', label:'proveedores'},
+    {key:'proveedores', label:'regla de margen'},
+    {key:'reglas_margen', label:'tipo de cambio'},
+    {key:'usuario', label:'usuarios'}
+  ]
+
   constructor(
     private auth: AuthService,
     private router: Router,
@@ -50,6 +66,11 @@ export class Catalogo {
     @Inject(PLATFORM_ID) private platformId: Object,
     private cdr: ChangeDetectorRef
   ) {}
+
+  @HostListener('document:click')
+  cerrarMenuEntidades(): void {
+    this.menuEntidadesAbierto = false;
+  }
 
   ngOnInit() {
     if (isPlatformBrowser(this.platformId)) {
@@ -219,20 +240,14 @@ export class Catalogo {
 
   onBuscarpoducto(event: any) {
     const texto = String(event?.target?.value ?? '').trim().toLowerCase();
+    this.filtrarPorCategoria(this.categoriaSeleccionada);
 
-    if (texto === '') {
-      this.filtrarPorCategoria(this.categoriaSeleccionada);
+    if (!texto) {
+      this.cdr.detectChanges();
       return;
     }
 
-    const baseList =
-      this.categoriaSeleccionada === 'Todos'
-        ? this.listaProductos
-        : this.listaProductos.filter(
-            p => p.categoria_nombre?.toLowerCase() === this.categoriaSeleccionada.toLowerCase()
-          );
-
-    this.productosFiltrados = baseList.filter(producto => {
+    this.productosFiltrados = this.productosFiltrados.filter(producto => {
       const modelo = producto.modelo?.toLowerCase() || '';
       const descripcion = producto.descripcion?.toLowerCase() || '';
       const categoria = producto.categoria_nombre?.toLowerCase() || '';
@@ -299,6 +314,13 @@ export class Catalogo {
       this.cdr.detectChanges();
     }
   }
+
+  toggleMenuEntidades(event?: Event): void {
+    event?.stopPropagation();
+    this.menuEntidadesAbierto = !this.menuEntidadesAbierto;
+  }
+    irAEntidad(entidadKey: string) { this.router.navigate(['/admin-entidad', entidadKey]); }
+
 
   onGestionProveedores() {
     this.router.navigate(['/proveedores']);
