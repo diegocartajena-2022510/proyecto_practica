@@ -6,7 +6,9 @@
   color: #0f172a;
 }
 
-* {
+*,
+*::before,
+*::after {
   box-sizing: border-box;
 }
 
@@ -27,15 +29,16 @@ button {
   padding: 28px 18px 40px;
 }
 
+/* HEADER EN UNA SOLA FILA */
 .top-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 18px;
-  background: rgba(255, 255, 255, 0.92);
-  border: 1px solid rgba(148, 163, 184, 0.2);
+  gap: 14px;
+  background: rgba(255, 255, 255, 0.94);
+  border: 1px solid rgba(148, 163, 184, 0.22);
   border-radius: 22px;
-  padding: 16px 20px;
+  padding: 14px 20px;
   box-shadow: 0 12px 28px rgba(15, 23, 42, 0.08);
 }
 
@@ -43,6 +46,7 @@ button {
   display: flex;
   align-items: center;
   gap: 12px;
+  flex-shrink: 0;
 }
 
 .brand-mark {
@@ -60,7 +64,7 @@ button {
 .brand-copy {
   display: flex;
   flex-direction: column;
-  line-height: 1.1;
+  line-height: 1.15;
 }
 
 .brand-copy strong {
@@ -68,41 +72,98 @@ button {
 }
 
 .brand-copy span {
-  font-size: 0.72rem;
+  font-size: 0.7rem;
   color: #64748b;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.07em;
   text-transform: uppercase;
+  white-space: nowrap;
 }
 
+/* MENÚ DE NAVEGACIÓN UNIFORME */
 .nav-menu {
   display: flex;
   align-items: center;
-  gap: 10px;
-  flex-wrap: wrap;
+  gap: 6px;
+  flex-wrap: nowrap;
 }
 
-.nav-item {
-  border: none;
-  background: transparent;
+.nav-menu .nav-item,
+.nav-menu .dropdown-trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 38px;
+  padding: 0 13px;
+  border: 1px solid transparent;
   border-radius: 10px;
-  padding: 10px 14px;
+  background: transparent;
   color: #475569;
+  font-size: 0.9rem;
   font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  transition: background-color 0.15s ease, color 0.15s ease;
 }
 
-.nav-item.active {
+.nav-menu .nav-item.active {
   background: #e0ecff;
   color: #1d4ed8;
 }
 
-.nav-item:hover {
+.nav-menu .nav-item:hover,
+.nav-menu .dropdown-trigger:hover {
   background: #f1f5f9;
+  color: #0f172a;
+}
+
+/* DROPDOWN FLOTANTE DE ENTIDADES BD */
+.dropdown-wrapper {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.dropdown-panel {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  min-width: 205px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  box-shadow: 0 16px 32px rgba(15, 23, 42, 0.16);
+  padding: 6px;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.dropdown-option {
+  width: 100%;
+  text-align: left;
+  padding: 9px 12px;
+  border: none;
+  background: transparent;
+  border-radius: 9px;
+  font-size: 0.88rem;
+  color: #0f172a;
+  font-weight: 600;
+  text-transform: capitalize;
+  white-space: nowrap;
+}
+
+.dropdown-option:hover {
+  background: #eff6ff;
+  color: #1d4ed8;
 }
 
 .header-actions {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
+  flex-shrink: 0;
 }
 
 .ghost-btn,
@@ -111,12 +172,15 @@ button {
 .secondary-btn {
   border: none;
   border-radius: 12px;
-  padding: 10px 16px;
+  padding: 10px 15px;
   font-weight: 700;
+  font-size: 0.9rem;
+  white-space: nowrap;
   transition: 0.2s ease;
 }
-.logout-btn:hover{
-  background:rgb(197, 22, 22)
+
+.logout-btn:hover {
+  background: rgb(197, 22, 22);
 }
 
 .ghost-btn {
@@ -472,16 +536,21 @@ button {
   max-width: 600px;
 }
 
-@media (max-width: 980px) {
+@media (max-width: 1120px) {
   .top-header {
     flex-wrap: wrap;
     justify-content: center;
   }
 
   .nav-menu {
+    order: 3;
+    width: 100%;
     justify-content: center;
+    flex-wrap: wrap;
   }
+}
 
+@media (max-width: 980px) {
   .hero-section,
   .info-grid,
   .stats-grid,
