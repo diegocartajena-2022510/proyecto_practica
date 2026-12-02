@@ -41,4 +41,30 @@ router.put('/reglas_margen/:id', async (req, res) => {
   }
 });
 
+router.post('/reglas_margen', async (req, res) => {
+  const { id_categoria, id_marca, porcentaje_margen } = req.body;
+  try {
+    const [result]: any = await db.query(
+      'INSERT INTO reglas_margen (id_categoria, id_marca, porcentaje_margen) VALUES (?, ?, ?)',
+      [Number(id_categoria), id_marca ? Number(id_marca) : null, Number(porcentaje_margen)]
+    );
+    res.status(201).json({
+      message: 'Regla de margen creada correctamente',
+      id_margen: result.insertId
+    });
+  } catch (err: any) {
+    res.status(500).json({ error: err.message });
+  }
+});
+
+router.delete('/reglas_margen/:id', async (req, res) => {
+  const { id } = req.params;
+  try {
+    await db.query('DELETE FROM reglas_margen WHERE id_margen = ?', [Number(id)]);
+    res.json({ message: 'Regla de margen eliminada correctamente' });
+  } catch (err: any) {
+    res.status(500).json({ error: err.message });
+  }
+});
+
 export default router;
