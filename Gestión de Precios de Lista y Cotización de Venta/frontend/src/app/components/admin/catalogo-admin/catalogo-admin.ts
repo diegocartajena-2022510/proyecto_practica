@@ -51,15 +51,14 @@ export class CatalogoAdmin implements OnInit {
   productoActual: any = this.getProductoVacio();
 
   menuEntidadesAbierto=false;
-  entidadesAdmin: entidadAdminItem[] = [
-      { key: 'categorias', label: 'categorias' },
-      { key: 'marcas', label: 'marcas' },
-      { key: 'productos', label: 'productos' },
-      { key: 'proveedores', label: 'proveedores' },
-      { key: 'margenes', label: 'reglas de margen' },
-      { key: 'tipo-cambio', label: 'tipo de cambios' },
-      { key: 'usuarios', label: 'usuarios' }
-    ];
+  entidadesAdmin=[
+    {key:'categoria', label:'Categorias'},
+    {key:'marcas', label:'marcas'},
+    {key:'productos', label:'proveedores'},
+    {key:'proveedores', label:'regla de margen'},
+    {key:'reglas_margen', label:'tipo de cambio'},
+    {key:'usuario', label:'usuarios'}
+  ]
 
   constructor(
     private router: Router,
@@ -240,10 +239,8 @@ export class CatalogoAdmin implements OnInit {
     event.stopPropagation();
     this.menuEntidadesAbierto=!this.menuEntidadesAbierto;
   }
-  irAEntidad(key:string){
-    this.menuEntidadesAbierto=false;
-    this.router.navigate(['/admin',key])
-  }
+  irAEntidad(entidadKey: string) { this.router.navigate(['/admin-entidad', entidadKey]); }
+
 
   eliminarProducto(prod: any) {
     const id = prod?.id_productos || prod?.id_producto || prod?.id;
@@ -286,4 +283,6 @@ export class CatalogoAdmin implements OnInit {
   onSobreNosotros() { this.router.navigate(['/sobre-nosotros']); }
   onPerfil() { this.router.navigate(['/perfil']); }
   cerrarSesion() { this.router.navigate(['/login']);}
+
+  
 }
