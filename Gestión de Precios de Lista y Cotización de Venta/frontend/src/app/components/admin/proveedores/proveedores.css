@@ -22,14 +22,15 @@ button {
 }
 
 .top-header {
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 18px;
-  background: rgba(255, 255, 255, 0.92);
-  border: 1px solid rgba(148, 163, 184, 0.2);
+  gap: 16px;
+  background: rgba(255, 255, 255, 0.94);
+  border: 1px solid rgba(148, 163, 184, 0.22);
   border-radius: 22px;
-  padding: 16px 20px;
+  padding: 14px 22px;
   box-shadow: 0 12px 28px rgba(15, 23, 42, 0.08);
 }
 
@@ -37,6 +38,7 @@ button {
   display: flex;
   align-items: center;
   gap: 12px;
+  flex-shrink: 0;
 }
 
 .brand-mark {
@@ -54,34 +56,36 @@ button {
 .brand-copy {
   display: flex;
   flex-direction: column;
-  line-height: 1.1;
+  line-height: 1.15;
 }
 
 .brand-copy strong {
-  font-size: 1.15rem;
+  font-size: 1.12rem;
 }
 
 .brand-copy span {
-  font-size: 0.72rem;
+  font-size: 0.7rem;
   color: #64748b;
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
 
+/* Navegación horizontal */
 .nav-menu {
   display: flex;
   align-items: center;
-  gap: 10px;
-  flex-wrap: wrap;
+  gap: 8px;
 }
 
 .nav-item {
   border: none;
   background: transparent;
   border-radius: 10px;
-  padding: 10px 14px;
+  padding: 9px 13px;
   color: #475569;
   font-weight: 600;
+  white-space: nowrap;
+  transition: 0.15s ease;
 }
 
 .nav-item.active {
@@ -99,10 +103,53 @@ button {
   border: 1px solid #dbeafe;
 }
 
+/* Dropdown Entidades BD */
+.dropdown-wrapper {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.dropdown-panel {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  min-width: 190px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  padding: 6px;
+  box-shadow: 0 14px 28px rgba(15, 23, 42, 0.14);
+  z-index: 60;
+}
+
+.dropdown-option {
+  width: 100%;
+  text-align: left;
+  border: none;
+  background: transparent;
+  color: #1e293b;
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: 0.15s ease;
+}
+
+.dropdown-option:hover {
+  background: #eff6ff;
+  color: #1d4ed8;
+}
+
 .header-actions {
   display: flex;
   align-items: center;
   gap: 10px;
+  flex-shrink: 0;
 }
 
 .ghost-btn,
@@ -113,6 +160,7 @@ button {
   border-radius: 12px;
   padding: 10px 16px;
   font-weight: 700;
+  white-space: nowrap;
   transition: 0.2s ease;
 }
 
@@ -146,6 +194,7 @@ button {
   filter: brightness(0.98);
 }
 
+/* Banner oscuro superior */
 .catalog-panel {
   margin-top: 24px;
 }
@@ -188,6 +237,7 @@ button {
   gap: 12px;
 }
 
+/* Tarjetas inferiores */
 .catalog-layout-cart {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -208,6 +258,7 @@ button {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 12px;
   margin-bottom: 20px;
   padding-bottom: 12px;
   border-bottom: 1px solid #f1f5f9;
@@ -227,6 +278,7 @@ button {
   background: #f1f5f9;
   padding: 4px 10px;
   border-radius: 20px;
+  white-space: nowrap;
 }
 
 .service-list {
@@ -248,6 +300,7 @@ button {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 14px;
   background: #f8fafc;
   border: 1px solid #e2e8f0;
   padding: 14px 16px;
@@ -259,10 +312,11 @@ button {
   border-color: #cbd5e1;
 }
 
-.quote-item div {
+.quote-item > div:first-child {
   display: flex;
   flex-direction: column;
   gap: 2px;
+  min-width: 0;
 }
 
 .quote-item strong {
@@ -275,20 +329,26 @@ button {
   color: #64748b;
 }
 
+/* Botones de acción de cada fila alineados en horizontal */
 .item-actions-right {
   display: flex;
+  flex-direction: row;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
+  flex-shrink: 0;
 }
 
 .small-btn {
   padding: 6px 12px;
   font-size: 0.8rem;
+  white-space: nowrap;
 }
 
 .margin-tag {
   color: #2563eb;
   font-size: 0.84rem;
+  font-weight: 700;
+  white-space: nowrap;
 }
 
 .btn-remove {
@@ -298,11 +358,11 @@ button {
   width: 28px;
   height: 28px;
   border-radius: 6px;
-  display: flex;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
   font-weight: bold;
-  cursor: pointer;
+  flex-shrink: 0;
   transition: background 0.2s;
 }
 
@@ -310,10 +370,9 @@ button {
   background: #fee2e2;
 }
 
-@media (max-width: 900px) {
+@media (max-width: 960px) {
   .top-header {
-    flex-direction: column;
-    align-items: flex-start;
+    flex-wrap: wrap;
   }
 
   .catalog-toolbar {
@@ -326,6 +385,7 @@ button {
   }
 }
 
+/* Modales y formularios */
 .modal-overlay {
   position: fixed;
   top: 0;
