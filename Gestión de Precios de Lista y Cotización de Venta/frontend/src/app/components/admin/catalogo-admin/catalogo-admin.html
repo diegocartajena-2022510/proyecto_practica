@@ -12,7 +12,7 @@
       <button type="button" class="nav-item" (click)="regresarMenu()">Inicio</button>
       <button type="button" class="nav-item active">Catálogo</button>
       <button type="button" class="nav-item" (click)="onSobreNosotros()">Sobre nosotros</button>
-      <button *ngIf="datosUsuario?.rol === 'admin'" type="button" class="nav-item" (click)="onProveedores()">
+      <button *ngIf="datosUsuario?.rol === 'admin' " type="button" class="nav-item" (click)="onProveedores()">
         Proveedores &amp; Márgenes
       </button>
 
