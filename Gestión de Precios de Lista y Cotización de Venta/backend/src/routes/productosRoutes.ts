@@ -1,13 +1,12 @@
 import { Router } from 'express';
 import db from '../config/db';
+import { productos_read, productos_create,productos_delete,productos_update } from '../controller/productosController';
 
 const router = Router();
 
 router.get('/productos-pvp', async (req, res) => {
   try {
-    const [tasaRows]: any = await db.query(
-      'SELECT tasa FROM tipo_cambio ORDER BY id_tipo_cambio DESC LIMIT 1'
-    );
+    const [tasaRows]: any = await db.query('SELECT tasa FROM tipo_cambio ORDER BY id_tipo_cambio DESC LIMIT 1');
     const tasaCambio = tasaRows.length > 0 ? parseFloat(tasaRows[0].tasa) : 1.0;
 
     const query = `
@@ -177,5 +176,7 @@ router.delete('/productos/:id', async (req, res) => {
     res.status(500).json({ error: err.message });
   }
 });
+router.get('/productos', productos_read);
+
 
 export default router;
