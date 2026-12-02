@@ -21,7 +21,6 @@ button {
   padding: 28px 18px 40px;
 }
 
-/* HEADER ALINEADO EN UNA SOLA LÍNEA */
 .top-header {
   display: flex;
   align-items: center;
@@ -329,7 +328,6 @@ button {
   background: #fee2e2;
 }
 
-/* Modal Styles */
 .modal-overlay {
   position: fixed;
   top: 0;
@@ -399,7 +397,6 @@ button {
   margin-top: 10px;
 }
 
-/* Dropdown Entidades BD */
 .dropdown-wrapper {
   position: relative;
   display: inline-flex;
@@ -442,8 +439,6 @@ button {
   background: #eff6ff;
   color: #1d4ed8;
 }
-
-/* Responsivo */
 @media (max-width: 1120px) {
   .top-header {
     flex-wrap: wrap;
