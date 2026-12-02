@@ -64,6 +64,16 @@ export class Proveedores implements OnInit {
   mensajeImportacion: string = '';
   cargandoImportacion: boolean = false;
 
+  menuEntidadesAbierto = false;
+
+  entidadesAdmin=[
+    {key:'categoria', label:'Categorias'},
+    {key:'marcas', label:'marcas'},
+    {key:'productos', label:'proveedores'},
+    {key:'proveedores', label:'regla de margen'},
+    {key:'reglas_margen', label:'tipo de cambio'},
+    {key:'usuario', label:'usuarios'}
+  ]
   constructor(
     private router: Router,
     private pro: ProveedoresService,
@@ -79,6 +89,10 @@ export class Proveedores implements OnInit {
       }
       this.cargarDatos();
     }
+  }
+  toggleMenuEntidades(event?: Event) {
+    event?.stopPropagation();
+    this.menuEntidadesAbierto = !this.menuEntidadesAbierto;
   }
 
   cargarDatos() {
@@ -383,4 +397,8 @@ export class Proveedores implements OnInit {
   OnSobreNosotros() { this.router.navigate(['/sobre-nosotros']); }
   onPerfil() { this.router.navigate(['/perfil']); }
   cerrarSesion() { this.router.navigate(['/login']); }
+
+  onCotizar() { this.router.navigate(['/cotizar']); }
+  irAEntidad(entidadKey: string) { this.router.navigate(['/admin-entidad', entidadKey]); }
+  
 }
